@@ -144,6 +144,7 @@ def page(title,desc,body,path=""):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}/{path}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:image" content="{SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-6745225826185156"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6745225826185156" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"AI Workflow Lab","url":"{SITE}/"}}</script></head><body>
 <header><nav class="nav"><a class="logo" href="/">AI Workflow <span>Lab</span></a><a href="/">Home</a><a href="/#guides">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></header>
@@ -220,6 +221,7 @@ for fn,(t,d,b) in pages.items():
 urls=[SITE+"/"]+[f"{SITE}/articles/{a['slug']}.html" for a in ARTICLES]+[f"{SITE}/{p}" for p in pages]
 open(BASE+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
  "\n".join(f"<url><loc>{u}</loc><lastmod>2026-12-27</lastmod></url>" for u in urls)+"\n</urlset>")
+open(BASE+"/ads.txt","w").write("google.com, pub-6745225826185156, DIRECT, f08c47fec0942fa0\n")
 open(BASE+"/robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open(BASE+"/404.html","w").write(page("Page not found | AI Workflow Lab","Page not found.",
 '<main class="wrap"><article><h1>Page not found</h1><p>That guide moved or never existed. <a href="/">Browse all guides</a>.</p></article></main>'))
