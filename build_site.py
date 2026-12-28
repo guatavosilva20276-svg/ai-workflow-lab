@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+import os, html, json
+from PIL import Image, ImageDraw, ImageFont
+BASE=os.path.dirname(os.path.abspath(__file__))
+SITE="https://ai-workflow-lab-smoky.vercel.app"
+os.makedirs(BASE+"/articles",exist_ok=True)
+
+ARTICLES=[
+ dict(slug="ai-booking-reminders-barbershop-no-shows",cat="Barbershops",emoji="✂️",mins=6,
+ title="AI Booking Reminders for Barbershops: Cut No-Shows Without Chasing Clients",
+ desc="A simple reminder workflow for barbershops: when to send, what to write, and how to fill a cancelled chair fast.",
+ intro="An empty chair at 10 a.m. is not a marketing problem. It is usually a reminder problem. The client meant to come, life got in the way, and nobody gave them an easy moment to confirm or reschedule. AI does not fix that by being clever. It fixes it by sending the right short message at the right time, every time, without the barber stopping mid-fade to type.",
+ sections=[("The 3-message rhythm that works","Send three touches, no more. First, an instant confirmation when the booking is made, with date, time, barber and address. Second, a reminder the day before that asks for a one-tap reply: confirm or reschedule. Third, a short same-day note two hours before with parking or arrival details. More than three messages feels like spam and trains clients to ignore you."),
+ ("Copy you can use today","Day-before message: 'Hi {name}, you're booked with {barber} tomorrow at {time}. Reply YES to confirm, or tap here to move it: {link}'. Same-day: 'See you at {time} today, {name}. Running late? Reply here and we will do our best.' Notice what is missing: discounts, long explanations and guilt. Short messages get answered."),
+ ("Fill the cancelled chair in 10 minutes","When someone cancels, the win is speed. Keep a waitlist of clients who asked for earlier slots. The moment a chair opens, message the first three people on that list with one clear offer: 'A {time} slot just opened today with {barber}. Want it? Reply YES and it is yours.' First yes wins, the others get a polite 'taken, you are still first in line next time.' That single workflow can recover several appointments a month."),
+ ("What to automate, what to keep human","Automate confirmations, reminders, reschedule links and waitlist offers. Keep a human on complaints, price questions and anything emotional. AI drafts are fine for routine replies, but a person should read anything that could cost you a regular. The goal is not a robot shop. The goal is a shop where no client is forgotten.")],
+ prompt="Write a friendly barbershop reminder under 35 words. Include name, barber, date and time. Offer confirm or reschedule. No discount, no emoji overload.",
+ mistake="Sending reminders only on the morning of the appointment. By then the client who forgot has already made other plans, and the chair is hard to refill."),
+ dict(slug="chatgpt-prompts-realtors-listing-descriptions",cat="Real Estate",emoji="🏠",mins=7,
+ title="7 ChatGPT Prompts Realtors Can Use for Better Listing Descriptions",
+ desc="Practical prompts for listing copy, open-house posts and follow-up emails — with the fact-check step most agents skip.",
+ intro="A listing description has one job: make the right buyer book a showing. Generic AI copy fails because it sounds like every other house on the street — 'stunning', 'must-see', 'won't last long'. The fix is not a better adjective. It is feeding the model real, specific facts and forcing it to write for one clear buyer.",
+ sections=[("Start with facts, not adjectives","Before any prompt, list ten concrete facts: light, layout, lot, schools, commute, updates with years, outdoor space, storage, noise, and one honest drawback. Then prompt: 'Write a 150-word listing description using only these facts. No invented features. Lead with the strongest fact for a young family.' Specifics sell. Superlatives do not."),
+ ("Prompts for the whole listing week","One: the main description from your fact list. Two: a 40-word version for portals. Three: three social captions, each built around a different room. Four: an open-house invitation with date, parking and what to look for. Five: a follow-up email to visitors that asks one question. Six: a price-improvement post that explains value without sounding desperate. Seven: a plain-English summary of HOA or tax details you provide."),
+ ("The fact-check step most agents skip","AI will happily invent a renovated kitchen. Read every line against your fact list and delete anything you did not supply: square footage, school names, 'new roof', walking distances. Fair-housing rules also apply to AI text exactly as they apply to yours, so remove language about who should live there and describe the property, not the buyer."),
+ ("Make it sound like you","Paste two of your past descriptions that performed well and ask for the same voice: sentence length, warmth, local references. Then edit the first line yourself. Buyers can smell copy-paste. One human sentence at the top changes how the whole listing feels.")],
+ prompt="Using only the facts below, write a 150-word listing description. Lead with morning light in the kitchen. No invented features, no 'stunning' or 'must-see'. End with a showing invitation.",
+ mistake="Letting AI invent upgrades, distances or school assignments. One wrong fact can kill trust and create legal trouble."),
+ dict(slug="ai-review-replies-small-business-google",cat="Reviews",emoji="⭐",mins=6,
+ title="How to Reply to Google Reviews With AI (Without Sounding Like a Robot)",
+ desc="A review-reply system for small businesses: templates for 5-star, 3-star and 1-star reviews that still sound human.",
+ intro="Replies to reviews are not really for the person who wrote the review. They are for the next fifty people deciding whether to call you. A thoughtful reply says: this business notices, cares and fixes problems. AI can draft those replies in seconds, but only if you give it rules that keep it human.",
+ sections=[("The 5-star reply: specific beats sweet","Thank them, name one specific detail from their review, and invite them back for a concrete reason. 'Thanks, Maria — glad the Saturday crew got you in and out before your event. See you for the next trim.' That takes ten seconds to personalize and reads nothing like a template, even though the structure is one."),
+ ("The 3-star reply: agree with the true part","Three-star reviews usually contain one real complaint inside a fair review. Acknowledge that exact point, say what changed, and keep it short. Do not argue, do not explain your whole operation, and do not offer a bribe. Future readers are watching how you handle 'pretty good, but…'."),
+ ("The 1-star reply: calm, brief, offline","Apologize for the experience, state one fact if needed, and move the conversation to a phone number or email. Never diagnose the customer's motives in public and never paste a legal defense. Prompt AI for tone, then edit hard: 'Draft a calm 60-word reply. Apologize once. No excuses. Offer a direct contact.'"),
+ ("Batch it weekly, not daily","Set one 20-minute block a week. Draft all replies with AI, personalize one detail in each, publish. Businesses that reply to everything, every week, look alive. Businesses that replied to everything in 2023 and stopped look closed.")],
+ prompt="Draft three replies to this review: warm, professional, and brief. Under 60 words each. Mention one specific detail from the review. No generic 'we value your feedback'.",
+ mistake="Pasting the same 'Thank you for your feedback!' under every review. Readers notice, and it signals nobody is really there."),
+ dict(slug="ai-phone-answering-vs-voicemail-small-business",cat="Phone & Leads",emoji="📞",mins=7,
+ title="AI Phone Answering vs. Voicemail: What Small Businesses Actually Need",
+ desc="When an AI receptionist pays for itself, when voicemail is enough, and the questions to ask before you buy.",
+ intro="Every missed call is a coin flip: the caller either leaves a message, calls back, or calls your competitor. For trades, clinics and shops, the third option is common because the need is urgent. AI phone answering promises to catch those calls. Sometimes it is worth it. Sometimes a better voicemail setup does the same job for free.",
+ sections=[("Do the missed-call math first","For one week, count missed calls and estimate how many were new customers. If you miss two calls a week and one job is worth $300, catching even a quarter of them matters. If you miss two calls a month, fix your greeting and callback habit before buying software."),
+ ("What good AI answering actually does","It answers in your business name, asks what the caller needs, captures name, number and urgency, books or reschedules if connected to your calendar, and texts you a summary. The summary is the product. A transcript you never read helps nobody; a text that says 'Maria, water heater leaking, wants today, number attached' changes your afternoon."),
+ ("Where it still fails","Accents, background noise, complicated pricing questions and upset callers can trip it up. It should never quote firm prices, give medical or legal advice, or pretend to be a human when asked directly. Set clear escape routes: 'Let me have a person call you back within the hour.'"),
+ ("Questions to ask any vendor","Can it transfer to a real person? What happens after hours? Does it integrate with my calendar? Can I read transcripts? What does it cost per minute, not just per month? And can I cancel monthly? If a vendor dodges the per-minute question, keep walking.")],
+ prompt="Write a 20-second voicemail greeting for a plumbing company: friendly, states callback time, offers texting as a faster option, no jargon.",
+ mistake="Buying AI answering before counting missed calls. Measure the leak before you pay to plug it."),
+ dict(slug="ai-content-calendar-cleaning-business",cat="Cleaning Businesses",emoji="🧹",mins=6,
+ title="A 30-Day AI Content Calendar for a Cleaning Business (That Takes 1 Hour)",
+ desc="Thirty post ideas for cleaners, grouped by week, plus prompts that turn one job photo into a week of content.",
+ intro="Cleaning businesses do not need to go viral. They need nearby homeowners to remember their name the week they decide to hire help. That takes steady, local, believable posts — before-and-afters, small tips, real kitchens. AI helps most with the blank page: turning one job into several posts without repeating yourself.",
+ sections=[("Week 1: proof","Post a before-and-after, a short client quote with permission, your service area list, what is included in a deep clean, and a photo of your team or supplies. Proof beats promises. Every post should answer one question: why trust these people in my home?"),
+ ("Week 2: useful tips","How to keep a shower door clear, the five-minute nightly kitchen reset, what cleaners wish clients did before a visit, pet-hair tricks, and how often each room really needs attention. Tips get saved and shared, and they position you as the expert without a sales pitch."),
+ ("Week 3: offers and openings","Announce real openings: 'Two recurring slots opened in {neighborhood} for Tuesdays.' Specific scarcity works because it is true. Add a move-in/move-out checklist, a gift-card post for new parents, and a referral thank-you."),
+ ("Week 4: people and trust","Introduce one team member, show your checklist, explain your guarantee, share a funny small moment from a job (no client details), and recap the month with your best before-and-after. People hire people they feel they know.")],
+ prompt="Turn this job note into 3 social posts: a before-and-after caption, a useful tip, and a short story. Local, friendly, under 60 words each. No hype.",
+ mistake="Posting stock photos of spotless mansions. Real local homes, even imperfect ones, convert better because neighbors recognize themselves."),
+ dict(slug="ai-estimate-follow-up-contractors",cat="Contractors",emoji="🔨",mins=6,
+ title="Estimate Follow-Up for Contractors: The AI Workflow That Wins Quiet Jobs",
+ desc="Most estimates die in silence, not rejection. A follow-up sequence that revives quotes without being pushy.",
+ intro="A homeowner who asked for an estimate and went quiet usually has not chosen someone else. They got busy, the price needed a conversation at home, or life intervened. Contractors who follow up politely win a surprising share of those jobs — but follow-up is the first thing dropped when the crew is busy. That is exactly what a simple AI-assisted sequence is for.",
+ sections=[("The 4-touch sequence","Day 1: thank them and recap scope and price in writing. Day 3: one useful detail — start-date availability, material note, or a photo of similar work. Day 7: a direct, easy question: 'Still thinking it over, or should I close the file?' Day 21: a final helpful note with a seasonal reason to decide. Each message under 60 words."),
+ ("Make replying effortless","End every follow-up with a question that can be answered in three words: 'Want me to hold a start date?' or 'Is the price the main concern?' Long messages with five questions get postponed. One question gets answered from the couch."),
+ ("Handle the price objection with options","When price is the blocker, AI can help draft options: phase the work, change a material, or split payments if you offer them. Never let AI invent discounts you did not approve. Give it your real options and let it phrase them clearly."),
+ ("Track it like a pipeline","Every estimate gets a status: sent, following up, won, lost, later. Review the list every Friday for ten minutes. The sequence sends the messages; your job is only to answer replies like a human.")],
+ prompt="Write a polite estimate follow-up under 55 words. Recap the job in one line, mention one start-date option, end with one easy question. Not pushy.",
+ mistake="One follow-up, then silence. The second and third polite touches are where quiet jobs come back to life."),
+ dict(slug="ai-menu-descriptions-restaurants",cat="Restaurants",emoji="🍽️",mins=6,
+ title="AI Menu Descriptions That Make People Hungry (and Order More)",
+ desc="How restaurants can rewrite menu copy with AI: sensory detail, honest ingredients, and descriptions that sell the margin.",
+ intro="Menu descriptions quietly decide what people order. 'Grilled chicken with rice' and 'char-grilled chicken, smoked paprika, lemon rice and crispy skin' can be the same plate at two different prices in the guest's mind. AI is good at this rewrite — if you feed it the real dish and stop it from inventing ingredients.",
+ sections=[("Give it the truth of the dish","List protein, cooking method, sauce, sides, texture and heat level. Then prompt for 18 words, sensory but honest. If the chicken is not smoked, the word smoked does not appear. Guests forgive simple menus; they do not forgive being misled."),
+ ("Sell the margin, gently","Your high-margin dishes deserve the best copy and the best position. Ask AI for three versions of those descriptions and pick the one that sounds like your kitchen. Add one story detail where true: family recipe, local farm, house-made sauce. Story is seasoning."),
+ ("Keep the whole menu consistent","Rewrite in one pass with one voice guide: warm, plain-spoken, no 'mouthwatering' or 'delectable'. Consistency makes a menu feel professional, and it makes prices feel considered rather than random."),
+ ("Test, do not guess","Change descriptions on five dishes, watch the mix for two weeks, keep what moves. Menus are experiments with better lighting. AI gives you variants fast; your sales data picks the winner.")],
+ prompt="Rewrite this dish in 18 words or fewer. Use only the ingredients listed. Sensory, honest, no 'mouthwatering', no invented cooking methods.",
+ mistake="Letting AI add truffle, smoked, house-made or local claims that are not true. One false detail can cost a regular."),
+ dict(slug="reduce-no-shows-appointment-business-ai",cat="Appointments",emoji="📅",mins=7,
+ title="How Appointment Businesses Reduce No-Shows With AI (Beyond Reminders)",
+ desc="Deposits, waitlists, smart overbooking and reschedule links: the full no-show system for clinics, salons and studios.",
+ intro="Reminders help, but they are only one layer. Businesses that depend on booked time — salons, clinics, studios, tutors — lose real money to empty slots, and the fix is a system: make booking clear, make rescheduling easy, make cancelling cost something small, and refill fast when it happens anyway.",
+ sections=[("Make rescheduling easier than ghosting","Most no-shows are not rude; they are people who could not face a phone call to move the appointment. A one-tap reschedule link in every reminder converts ghosts into rebookings. AI chat can handle the back-and-forth of finding a new time without staff involvement."),
+ ("Small deposits, clearly explained","A modest deposit or card hold, credited to the visit, changes behavior more than any reminder. Explain it warmly at booking: 'We hold your spot with a $20 deposit, applied to your visit.' Track who no-shows repeatedly and apply the policy evenly."),
+ ("Waitlists that actually refill","Keep a live waitlist by service and preferred times. When a slot opens, message three matched clients at once with a deadline to claim. Speed matters more than fairness here; the first yes fills the chair."),
+ ("Read your own patterns","No-shows cluster: Monday mornings, first-time clients, long gaps between booking and visit. Shorten booking windows for new clients, double-remind the risky slots, and schedule buffer work you can do if a slot empties. Data turns frustration into a plan.")],
+ prompt="Write a warm deposit policy message under 45 words for a salon. Explain the hold, that it applies to the visit, and how to reschedule free up to 24 hours before.",
+ mistake="Punishing everyone for a few repeat no-shows. Target the pattern, keep booking friendly for reliable clients."),
+ dict(slug="ai-tools-stack-small-business-under-50",cat="Tool Stacks",emoji="🧰",mins=7,
+ title="The $50/Month AI Stack for a Small Business: What to Buy First",
+ desc="A lean AI tool stack for small teams: chat, scheduling, reviews and content — in the order that pays back fastest.",
+ intro="Small businesses do not need twelve AI subscriptions. They need four jobs done reliably: answer customers faster, book and remind without chasing, keep reviews flowing, and publish content without a blank page. Here is a lean stack, in buying order, that stays near fifty dollars a month.",
+ sections=[("First: one good AI assistant","Pick one general assistant your team will actually open daily — for drafting replies, summarizing calls, rewriting posts and building checklists. One tool used well beats three trials nobody logs into. Train it with your prices, policies and voice in a shared doc."),
+ ("Second: scheduling with reminders","Online booking plus automatic confirmations, reminders and reschedule links. This is usually the fastest payback in the whole stack because it directly protects booked revenue. Choose based on calendar fit and message quality, not feature count."),
+ ("Third: review requests and replies","Automate the ask after a completed job, then draft replies with AI and personalize one detail. Reviews compound: they lift search visibility and conversion at the same time, month after month, for almost no ongoing effort."),
+ ("Fourth: one content helper","A design tool with AI features for posts, flyers and simple video captions. Keep templates in your colors so every post looks like the same business. Skip specialized AI writers until the first three layers are habits.")],
+ prompt="Audit this list of subscriptions for a 5-person business. Flag overlaps, suggest what to cancel, and rank what to keep by revenue impact.",
+ mistake="Buying tools before fixing the workflow. A reminder system cannot save a calendar nobody updates."),
+ dict(slug="five-minute-lead-follow-up-ai-workflow",cat="Phone & Leads",emoji="⚡",mins=6,
+ title="The 5-Minute Lead Follow-Up: An AI Workflow for Businesses That Hate Losing Jobs",
+ desc="Why speed-to-lead decides who gets the job, and a simple automated workflow that replies in minutes, day or night.",
+ intro="When a homeowner requests quotes from three companies, the job often goes to whoever replies first with something useful — not whoever is cheapest. Speed signals competence. But owners are on ladders, in kitchens and under sinks. A five-minute automated first reply, done right, buys you the conversation.",
+ sections=[("What the first reply must contain","Four things: thanks by name, one sentence showing you understood the job, the next step with a time attached, and one easy question. 'Hi Ana, thanks for the photos of the fence. I can visit Thursday or Friday to measure. Which suits you?' That message wins replies because it moves things forward."),
+ ("After-hours is where it pays most","Leads arrive at 9 p.m. when competitors are dark. An instant, honest reply — 'Got it, we will confirm a visit time by 8 a.m.' — keeps the lead warm without pretending a human is awake. Set expectations, then beat them in the morning."),
+ ("Qualify without interrogating","Ask one question at a time across the conversation: location, timeline, budget range if appropriate. AI can collect these in chat or text and summarize for you. A form with twelve fields is where leads go to die."),
+ ("Close the loop every morning","Automation starts conversations; humans finish them. Review overnight leads first thing, reply personally, and move each one to a status. The workflow fails only when nobody owns the morning review.")],
+ prompt="Write a first reply to a new lead under 50 words: use their name, reference their job in one line, offer two visit times, end with one question.",
+ mistake="An instant reply that says nothing: 'Thanks, we will be in touch.' Speed without substance still loses the job."),
+]
+
+CSS="""
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.65}
+a{color:#6d28d9;text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(10,10,30,.92);backdrop-filter:blur(8px);color:#fff}
+.nav{max-width:1120px;margin:auto;display:flex;gap:22px;align-items:center;padding:14px 20px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;color:#fff;letter-spacing:-.5px}.logo span{color:#facc15}
+.nav a{color:#e2e8f0;font-weight:600;font-size:15px}
+.hero{background:linear-gradient(135deg,#111827,#4c1d95 55%,#b45309);color:#fff;padding:72px 20px 64px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 auto 16px;max-width:850px;letter-spacing:-1.5px}
+.hero p{font-size:19px;color:#e0e7ff;max-width:700px;margin:0 auto 26px}
+.btn{display:inline-block;background:#facc15;color:#111827;font-weight:800;padding:13px 24px;border-radius:999px}
+.btn2{display:inline-block;border:2px solid #fff;color:#fff;font-weight:700;padding:11px 22px;border-radius:999px;margin-left:10px}
+.wrap{max-width:1120px;margin:auto;padding:36px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.card:hover{transform:translateY(-3px);transition:.2s;box-shadow:0 12px 28px rgba(15,23,42,.1)}
+.tag{display:inline-block;background:#ede9fe;color:#6d28d9;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.card h3{margin:12px 0 8px;font-size:21px;line-height:1.3}.card h3 a{color:#0f172a}
+.meta{color:#64748b;font-size:14px}
+.ad{border:2px dashed #cbd5e1;background:#fff;border-radius:14px;color:#94a3b8;text-align:center;padding:26px;margin:28px auto;max-width:820px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+article{max-width:780px;margin:auto;background:#fff;padding:44px 34px;border-radius:20px;border:1px solid #e2e8f0}
+article h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-1px}
+article h2{margin-top:34px;font-size:25px}
+.prompt{background:#111827;color:#fde68a;border-radius:14px;padding:18px 20px;font-family:ui-monospace,monospace;font-size:15px}
+.callout{background:#fef9c3;border-left:5px solid #facc15;padding:16px 20px;border-radius:10px}
+footer{background:#0b0b1e;color:#cbd5e1;padding:40px 20px;text-align:center}footer a{color:#facc15}
+.search{width:100%;max-width:560px;padding:14px 18px;border-radius:999px;border:0;font-size:16px;margin-top:24px}
+h2.sec{font-size:32px;letter-spacing:-.8px}
+@media(max-width:640px){article{padding:28px 20px}.btn2{margin:10px 0 0}}
+"""
+
+def page(title,desc,body,path=""):
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{SITE}/{path}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website"><meta property="og:image" content="{SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"AI Workflow Lab","url":"{SITE}/"}}</script></head><body>
+<header><nav class="nav"><a class="logo" href="/">AI Workflow <span>Lab</span></a><a href="/">Home</a><a href="/#guides">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></header>
+{body}
+<footer><p><strong>AI Workflow Lab</strong> — practical AI workflows for small businesses and small teams.</p>
+<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></p>
+<p>© 2026 AI Workflow Lab. Content is educational, not professional advice.</p></footer></body></html>"""
+
+def adslot(label):
+    return f'<!-- AdSense slot: {label}. Paste your approved AdSense unit code here. --><div class="ad">Advertisement</div>'
+
+open(BASE+"/style.css","w").write(CSS)
+
+cards=""
+for a in ARTICLES:
+    cards+=f"""<div class="card" data-title="{html.escape(a['title'].lower())} {a['cat'].lower()}"><span class="tag">{a['emoji']} {a['cat']}</span>
+<h3><a href="/articles/{a['slug']}.html">{a['title']}</a></h3><p>{a['desc']}</p><p class="meta">Dec 27, 2026 · {a['mins']} min read</p></div>"""
+
+home=f"""<section class="hero"><h1>AI workflows that win customers, not just save minutes.</h1>
+<p>Practical, tested playbooks for barbershops, realtors, cleaners, contractors and small teams — real prompts, real copy, no hype.</p>
+<a class="btn" href="#guides">Read the guides</a><a class="btn2" href="/about.html">How we test</a>
+<br><input class="search" id="q" type="search" placeholder="Search guides: barbershop, reviews, leads..."></section>
+<main class="wrap">{adslot('home-top')}
+<h2 class="sec" id="guides">Latest guides</h2><div class="grid" id="grid">{cards}</div>
+{adslot('home-bottom')}
+<section class="card" style="margin-top:10px"><h2>New guide every day</h2><p>We publish one practical AI workflow daily: a real business problem, the exact messages and prompts, and the mistake to avoid. Bookmark us and check back tomorrow.</p></section>
+</main><script>document.getElementById('q').addEventListener('input',e=>{{const v=e.target.value.toLowerCase();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=c.dataset.title.includes(v)?'':'none')}})</script>"""
+open(BASE+"/index.html","w").write(page("AI Workflow Lab — Practical AI for Small Businesses","Tested AI workflows, prompts and copy for barbershops, realtors, cleaners, contractors and small teams.",home))
+
+for a in ARTICLES:
+    secs="".join(f"<h2>{h}</h2><p>{p}</p>" for h,p in a["sections"])
+    related="".join(f'<li><a href="/articles/{b["slug"]}.html">{b["title"]}</a></li>' for b in ARTICLES if b["slug"]!=a["slug"])[:0]
+    rel=[b for b in ARTICLES if b["slug"]!=a["slug"]][:3]
+    related="".join(f'<li><a href="/articles/{b["slug"]}.html">{b["title"]}</a></li>' for b in rel)
+    body=f"""<main class="wrap"><article><span class="tag">{a['emoji']} {a['cat']}</span>
+<h1>{a['title']}</h1><p class="meta">By Gustavo Silva, AI Workflow Lab · December 27, 2026 · {a['mins']} min read</p>
+<p><strong>{a['desc']}</strong></p><p>{a['intro']}</p>{adslot('article-top')}{secs}
+<h2>Copy-paste prompt</h2><div class="prompt">{html.escape(a['prompt'])}</div>
+<h2>The mistake to avoid</h2><div class="callout">{a['mistake']}</div>
+{adslot('article-bottom')}
+<h2>Keep reading</h2><ul>{related}</ul></article></main>"""
+    open(f"{BASE}/articles/{a['slug']}.html","w").write(page(a["title"]+" | AI Workflow Lab",a["desc"],body,f"articles/{a['slug']}.html"))
+
+pages={
+"about.html":("About AI Workflow Lab","Who we are and how we test AI workflows for small businesses.",
+"""<main class="wrap"><article><h1>About AI Workflow Lab</h1>
+<p>AI Workflow Lab publishes practical AI playbooks for small businesses and small teams: barbershops, realtors, cleaning companies, contractors, restaurants and local services.</p>
+<p>We are run by Gustavo Silva, founder of a small digital services studio in Goiânia, Brazil, where we build booking, automation and customer-acquisition systems for local businesses. The workflows on this site come from that real client work: the messages, prompts and sequences that actually get replies, bookings and reviews.</p>
+<h2>How we work</h2><p>Every guide starts from a real business problem, includes copy you can use today, and names the mistake to avoid. We use AI tools in our research and drafting, and a human reviews, fact-checks and edits every article before publication. We do not publish invented statistics, fake reviews or tool claims we have not reasoned through.</p>
+<h2>What we do not do</h2><p>No get-rich-quick promises, no mass-generated filler, no medical, legal or financial advice. If a workflow needs a human, we say so.</p>
+<p>Questions or a workflow you want tested? <a href="/contact.html">Contact us</a>.</p></article></main>"""),
+"contact.html":("Contact AI Workflow Lab","Contact AI Workflow Lab with questions, corrections or workflow requests.",
+"""<main class="wrap"><article><h1>Contact</h1>
+<p>Questions, corrections, or a small-business workflow you want us to test and write up? We read everything.</p>
+<p><strong>Email:</strong> <a href="mailto:guatavosilva20276@gmail.com">guatavosilva20276@gmail.com</a></p>
+<p>Please include your business type and the problem you are trying to solve. We reply within a few business days. For corrections, link the article and tell us what is wrong — accuracy matters more than pride.</p>
+</article></main>"""),
+"privacy.html":("Privacy Policy | AI Workflow Lab","Privacy policy for AI Workflow Lab, including cookies and advertising disclosure.",
+"""<main class="wrap"><article><h1>Privacy Policy</h1><p class="meta">Last updated: December 27, 2026</p>
+<h2>What we collect</h2><p>AI Workflow Lab is a static content site. We do not require accounts. If you email us, we keep your message to reply. Our hosting provider may log standard technical data such as IP address, browser type and pages visited for security and analytics.</p>
+<h2>Cookies and advertising</h2><p>This site may display advertising served by Google AdSense or similar networks. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. You can also manage cookies in your browser settings.</p>
+<h2>Third-party links</h2><p>Articles may link to external tools and resources. We are not responsible for their privacy practices; review their policies before sharing personal data.</p>
+<h2>Children</h2><p>This site is intended for business owners and professionals and is not directed at children under 13.</p>
+<h2>Changes and contact</h2><p>We may update this policy; changes appear on this page with a new date. Questions: <a href="mailto:guatavosilva20276@gmail.com">guatavosilva20276@gmail.com</a>.</p></article></main>"""),
+"terms.html":("Terms | AI Workflow Lab","Terms of use for AI Workflow Lab content.",
+"""<main class="wrap"><article><h1>Terms of Use</h1><p class="meta">Last updated: December 27, 2026</p>
+<p>Content on AI Workflow Lab is educational and provided as-is, without warranties. AI tools change quickly; verify pricing, features and policies with each vendor before buying. Nothing here is legal, medical, tax or financial advice.</p>
+<p>You may use the prompts and message templates in your own business. You may not republish articles wholesale without permission. We may update or remove content at any time.</p>
+<p>Questions: <a href="/contact.html">contact us</a>.</p></article></main>"""),
+}
+for fn,(t,d,b) in pages.items():
+    open(BASE+"/"+fn,"w").write(page(t,d,b,fn))
+
+urls=[SITE+"/"]+[f"{SITE}/articles/{a['slug']}.html" for a in ARTICLES]+[f"{SITE}/{p}" for p in pages]
+open(BASE+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+ "\n".join(f"<url><loc>{u}</loc><lastmod>2026-12-27</lastmod></url>" for u in urls)+"\n</urlset>")
+open(BASE+"/robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(BASE+"/404.html","w").write(page("Page not found | AI Workflow Lab","Page not found.",
+'<main class="wrap"><article><h1>Page not found</h1><p>That guide moved or never existed. <a href="/">Browse all guides</a>.</p></article></main>'))
+
+# OG image
+img=Image.new("RGB",(1200,630),(17,24,39)); dr=ImageDraw.Draw(img)
+for x in range(1200):
+    dr.line([(x,0),(x,630)],fill=(17+int(x/1200*60),24,39+int(x/1200*110)))
+try:
+    f1=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",92)
+    f2=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",40)
+except: f1=f2=ImageFont.load_default()
+dr.text((70,180),"AI Workflow Lab",font=f1,fill=(250,204,21))
+dr.text((72,310),"Practical AI workflows for small businesses",font=f2,fill=(255,255,255))
+dr.text((72,375),"Real prompts. Real copy. No hype.",font=f2,fill=(224,231,255))
+img.save(BASE+"/og.jpg",quality=90)
+print("built",len(ARTICLES),"articles")
+
+# --- Daily AI News (updated daily, original summaries with sources) ---
+NEWS_DATE="Sunday, December 27, 2026"
+NEWS=[
+ ("Google turns Gemini Gems into free Skills","Google is replacing Gemini's custom Gems with free, Markdown-based Skills and widened its Antigravity desktop app to 30 languages. For small teams, the practical point is simple: reusable AI instructions you can save, share and edit as plain text, without paying for a custom-bot tier.","https://bigtechandai.com/","Big Tech and AI"),
+ ("Mistral's coding agent jumps on the index","Mistral says an updated Vibe coding harness lifted its Nano model from 31 to 42 on the Artificial Analysis Coding Agent Index. Scores are vendor-reported, but the direction matters for anyone using AI to build booking pages and automations: the wrapper around the model is becoming as important as the model.","https://ai.info/daily/2026-12-27","AI.info Daily"),
+ ("Study counts 128,193 hallucinated citations in research databases","A study published in Nature estimates four major research databases contained about 128,193 AI-fabricated citations in 2025. Translation for business owners: never publish AI output with sources you have not opened yourself — the same rule we apply to every guide on this site.","https://ai.info/daily/2026-12-27","AI.info Daily"),
+ ("Cloudflare open-sources its Infire inference engine","Cloudflare released Infire, a Rust-based engine for running AI models on Workers AI, under an open license. Open infrastructure like this tends to push down the cost of the AI features small businesses rent — chat, summaries and voice — over the following year.","https://ai.dosa.dev/blog/today-in-ai-2026-12-27","Dosa AI Tools"),
+ ("Hackers used US AI tools across a $400M theft operation","Investigators found North Korean hackers used commercial American AI tools at every stage of operations that deceived more than 1,400 victims, including fake video calls. If a 'client' or 'supplier' video call feels off, verify through a second channel before sending money — AI faces are now cheap.","https://kimkj.com/en/ai-board-en/?mod=document&uid=26209","AI Daily Briefing"),
+ ("Meta's news licensing deals pass $100M a year","Court testimony cited in a publisher's copyright case puts Meta's news licensing deals above a $100 million annual run rate, with separate pricing for real-time AI use and archive training. Original, licensed content is getting more valuable — another reason this site writes its own guides instead of copying.","https://ai.info/daily/2026-12-27","AI.info Daily"),
+]
+news_cards="".join(f'<div class="card"><span class="tag">🗞️ Daily AI News</span><h3>{t}</h3><p>{s}</p><p class="meta">Source: <a href="{u}" rel="noopener nofollow">{n}</a></p></div>' for t,s,u,n in NEWS)
+news_body=f"""<main class="wrap"><h1 style="font-size:clamp(30px,5vw,46px);letter-spacing:-1px">Daily AI News</h1>
+<p class="meta">{NEWS_DATE} · Updated daily · Original summaries, sources linked — we never copy articles.</p>
+{adslot('news-top')}<div class="grid">{news_cards}</div>{adslot('news-bottom')}
+<section class="card"><h2>How this page works</h2><p>Every day we scan the AI news, pick the stories that matter to small businesses and small teams, and rewrite them in our own words with a link to the source. No copied text, no invented numbers. Yesterday's brief is replaced by today's.</p></section></main>"""
+open(BASE+"/news.html","w").write(page("Daily AI News | AI Workflow Lab","Today's AI news summarized for small businesses: tools, costs, security and what to do about it.",news_body,"news.html"))
+import json as _json
+open(BASE+"/news.json","w").write(_json.dumps({"date":NEWS_DATE,"items":[{"title":t,"summary":s,"source_url":u,"source":n} for t,s,u,n in NEWS]},indent=1))
+# home teaser + nav link injection
+for fn in ["index.html"]:
+    p=BASE+"/"+fn; h=open(p).read()
+    h=h.replace('<a href="/#guides">Guides</a>','<a href="/#guides">Guides</a><a href="/news.html">Daily AI News</a>')
+    teaser=f'<h2 class="sec">🗞️ Daily AI News — {NEWS_DATE}</h2><div class="grid">'+news_cards[:0]+ "".join(f'<div class="card"><h3><a href="/news.html">{t}</a></h3><p>{s[:140]}…</p></div>' for t,s,u,n in NEWS[:3])+'</div><p><a class="btn" href="/news.html">Read today\'s brief</a></p>'
+    h=h.replace('<h2 class="sec" id="guides">',teaser+'<h2 class="sec" id="guides">')
+    open(p,"w").write(h)
+for root,dirs,files in os.walk(BASE):
+    for fn in files:
+        if fn.endswith(".html") and fn!="index.html":
+            p=os.path.join(root,fn); h=open(p).read()
+            if "/news.html\">Daily" not in h:
+                h=h.replace('<a href="/#guides">Guides</a>','<a href="/#guides">Guides</a><a href="/news.html">Daily AI News</a>')
+                open(p,"w").write(h)
+# sitemap add news
+sm=open(BASE+"/sitemap.xml").read()
+if "news.html" not in sm:
+    sm=sm.replace("</urlset>",f"<url><loc>{SITE}/news.html</loc><lastmod>2026-12-27</lastmod></url>\n</urlset>")
+    open(BASE+"/sitemap.xml","w").write(sm)
+print("news added",len(NEWS))
