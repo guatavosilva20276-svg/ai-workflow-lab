@@ -137,20 +137,43 @@ footer{background:#0b0b1e;color:#cbd5e1;padding:40px 20px;text-align:center}foot
 .search{width:100%;max-width:560px;padding:14px 18px;border-radius:999px;border:0;font-size:16px;margin-top:24px}
 h2.sec{font-size:32px;letter-spacing:-.8px}
 @media(max-width:640px){article{padding:28px 20px}.btn2{margin:10px 0 0}}
+
+:root{--ink:#0f172a;--violet:#6d28d9;--gold:#facc15;--muted:#64748b}
+html{scroll-behavior:smooth}body{text-rendering:optimizeLegibility}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:10px 14px;z-index:99}
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 380px at 85% 10%,rgba(250,204,21,.35),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(124,58,237,.55),transparent 60%),linear-gradient(135deg,#0b1026,#3b1470 58%,#92400e)}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;text-align:left;perspective:1100px}
+.hero h1{margin-left:0}.hero p{margin-left:0}.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.4px}
+.scene{transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(7deg);animation:floaty 7s ease-in-out infinite}
+.panel{background:rgba(255,255,255,.96);color:var(--ink);border-radius:22px;padding:22px;box-shadow:28px 34px 60px rgba(0,0,0,.35);transform:translateZ(35px)}
+.panel h3{margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:12px;background:#f5f3ff;border-radius:12px;padding:11px 13px;margin:9px 0;font-weight:700}.row b{color:var(--violet)}
+.mini{transform:translateZ(85px) translateY(-18px);background:var(--gold);color:#111827;border-radius:16px;padding:14px 16px;font-weight:900;box-shadow:18px 22px 38px rgba(0,0,0,.3);width:max-content;max-width:100%}
+@keyframes floaty{0%,100%{transform:rotateY(-14deg) rotateX(7deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) translateY(-12px)}}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:26px 0}.trust div{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}.trust strong{display:block;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.chips a{background:#ede9fe;color:#4c1d95;font-weight:800;padding:8px 13px;border-radius:999px}
+.card{content-visibility:auto;contain-intrinsic-size:220px}.card:hover{transform:translateY(-5px) rotateX(1deg)}
+.ebook{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;background:linear-gradient(135deg,#111827,#4c1d95);color:#fff;border-radius:26px;padding:36px;margin:38px 0;overflow:hidden}
+.book{aspect-ratio:3/4;max-width:300px;margin:auto;background:linear-gradient(145deg,#facc15,#f59e0b);color:#111827;border-radius:8px 20px 20px 8px;padding:28px;box-shadow:-14px 0 0 #92400e,28px 30px 50px rgba(0,0,0,.4);transform:perspective(900px) rotateY(-18deg) rotateX(4deg)}
+.book strong{font-size:34px;line-height:1.05;display:block}.book span{display:block;margin-top:18px;font-weight:800}
+.faq details{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 20px;margin:12px 0}.faq summary{font-weight:900;cursor:pointer}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:14px}
+@media(max-width:820px){.hero-inner,.ebook{grid-template-columns:1fr}.scene{max-width:520px}.hero{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene,.book{transform:none}}
 """
 
 def page(title,desc,body,path=""):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}/{path}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website"><meta property="og:image" content="{SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:image" content="{SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#111827"><meta property="og:site_name" content="AI Workflow Lab"><meta property="og:locale" content="en_US"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="google-adsense-account" content="ca-pub-6745225826185156"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6745225826185156" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"AI Workflow Lab","url":"{SITE}/"}}</script></head><body>
-<header><nav class="nav"><a class="logo" href="/">AI Workflow <span>Lab</span></a><a href="/">Home</a><a href="/#guides">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></header>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"AI Workflow Lab","url":"{SITE}/"}}</script></head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="nav"><a class="logo" href="/">AI Workflow <span>Lab</span></a><a href="/">Home</a><a href="/#guides">Guides</a><a href="/playbook.html">Playbook</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a></nav></header>
 {body}
 <footer><p><strong>AI Workflow Lab</strong> — practical AI workflows for small businesses and small teams.</p>
-<p><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></p>
+<p><a href="/playbook.html">Playbook</a> · <a href="/news.html">Daily AI News</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms</a></p>
 <p>© 2026 AI Workflow Lab. Content is educational, not professional advice.</p></footer></body></html>"""
 
 def adslot(label):
@@ -163,13 +186,17 @@ for a in ARTICLES:
     cards+=f"""<div class="card" data-title="{html.escape(a['title'].lower())} {a['cat'].lower()}"><span class="tag">{a['emoji']} {a['cat']}</span>
 <h3><a href="/articles/{a['slug']}.html">{a['title']}</a></h3><p>{a['desc']}</p><p class="meta">Dec 27, 2026 · {a['mins']} min read</p></div>"""
 
-home=f"""<section class="hero"><h1>AI workflows that win customers, not just save minutes.</h1>
+home=f"""<section class="hero"><div class="hero-inner"><div><span class="eyebrow">⚡ New practical guide + AI news every day</span><h1>AI workflows that win customers, not just save minutes.</h1>
 <p>Practical, tested playbooks for barbershops, realtors, cleaners, contractors and small teams — real prompts, real copy, no hype.</p>
-<a class="btn" href="#guides">Read the guides</a><a class="btn2" href="/about.html">How we test</a>
-<br><input class="search" id="q" type="search" placeholder="Search guides: barbershop, reviews, leads..."></section>
-<main class="wrap">{adslot('home-top')}
-<h2 class="sec" id="guides">Latest guides</h2><div class="grid" id="grid">{cards}</div>
+<a class="btn" href="#guides">Read the guides</a><a class="btn2" href="/playbook.html">Preview the Playbook</a>
+<br><label class="skip" for="q">Search guides</label><input class="search" id="q" type="search" autocomplete="off" placeholder="Search guides: barbershop, reviews, leads..."></div>
+<div class="scene" aria-hidden="true"><div class="mini">⚡ Reply in 5 minutes</div><div class="panel"><h3>Today in the Lab</h3><div class="row"><span>New lead</span><b>Replied</b></div><div class="row"><span>Appointment</span><b>Confirmed</b></div><div class="row"><span>Google review</span><b>Answered</b></div><div class="row"><span>Quiet estimate</span><b>Followed up</b></div></div></div></div></section>
+<main class="wrap" id="main">{adslot('home-top')}
+<h2 class="sec" id="guides">Latest guides</h2><div class="chips"><a href="#guides">All guides</a><a href="/articles/five-minute-lead-follow-up-ai-workflow.html">⚡ Leads</a><a href="/articles/reduce-no-shows-appointment-business-ai.html">📅 No-shows</a><a href="/articles/ai-review-replies-small-business-google.html">⭐ Reviews</a><a href="/news.html">🗞️ Daily AI News</a></div><div class="grid" id="grid">{cards}</div>
 {adslot('home-bottom')}
+<div class="trust"><div><strong>Copy you can use</strong>Prompts and messages, not theory.</div><div><strong>Human reviewed</strong>AI assists; a person checks every guide.</div><div><strong>Built for local business</strong>Bookings, reviews, leads and follow-up.</div><div><strong>Updated daily</strong>One guide and one sourced AI brief.</div></div>
+<section class="ebook"><div class="book"><small>AI WORKFLOW LAB</small><strong>The 5-Minute AI Follow-Up Playbook</strong><span>Prompts · Scripts · Checklists</span></div><div><span class="eyebrow">📘 In production</span><h2>Turn fast replies into booked jobs.</h2><p>Our first playbook is being built for small businesses: first-reply scripts, quote follow-up, no-show recovery, review requests and old-lead reactivation — with copy-and-paste templates.</p><p><strong>No checkout yet.</strong> Join the preview list and tell us your business type so we build the version you actually need.</p><a class="btn" href="mailto:guatavosilva20276@gmail.com?subject=Playbook%20preview%20list">Join the preview list</a> <a class="btn2" href="/playbook.html">See what is inside</a></div></section>
+<section class="faq"><h2 class="sec">Questions, answered straight</h2><details><summary>Is this only for tech companies?</summary><p>No. The Lab is built for barbershops, cleaners, contractors, realtors, restaurants and other local teams.</p></details><details><summary>Do I need expensive AI tools?</summary><p>No. Start with the workflow and messages. Several guides show a lean stack and what to buy first.</p></details><details><summary>Will AI replace my staff?</summary><p>That is not the goal. Automate reminders and first replies; keep humans on complaints, pricing and trust.</p></details></section>
 <section class="card" style="margin-top:10px"><h2>New guide every day</h2><p>We publish one practical AI workflow daily: a real business problem, the exact messages and prompts, and the mistake to avoid. Bookmark us and check back tomorrow.</p></section>
 </main><script>document.getElementById('q').addEventListener('input',e=>{{const v=e.target.value.toLowerCase();document.querySelectorAll('#grid .card').forEach(c=>c.style.display=c.dataset.title.includes(v)?'':'none')}})</script>"""
 open(BASE+"/index.html","w").write(page("AI Workflow Lab — Practical AI for Small Businesses","Tested AI workflows, prompts and copy for barbershops, realtors, cleaners, contractors and small teams.",home))
@@ -179,38 +206,40 @@ for a in ARTICLES:
     related="".join(f'<li><a href="/articles/{b["slug"]}.html">{b["title"]}</a></li>' for b in ARTICLES if b["slug"]!=a["slug"])[:0]
     rel=[b for b in ARTICLES if b["slug"]!=a["slug"]][:3]
     related="".join(f'<li><a href="/articles/{b["slug"]}.html">{b["title"]}</a></li>' for b in rel)
-    body=f"""<main class="wrap"><article><span class="tag">{a['emoji']} {a['cat']}</span>
+    body=f"""<main class="wrap" id="main"><article><span class="tag">{a['emoji']} {a['cat']}</span>
 <h1>{a['title']}</h1><p class="meta">By Gustavo Silva, AI Workflow Lab · December 27, 2026 · {a['mins']} min read</p>
 <p><strong>{a['desc']}</strong></p><p>{a['intro']}</p>{adslot('article-top')}{secs}
 <h2>Copy-paste prompt</h2><div class="prompt">{html.escape(a['prompt'])}</div>
 <h2>The mistake to avoid</h2><div class="callout">{a['mistake']}</div>
 {adslot('article-bottom')}
-<h2>Keep reading</h2><ul>{related}</ul></article></main>"""
+<div class="callout"><strong>Building next:</strong> The 5-Minute AI Follow-Up Playbook, with scripts and checklists for leads, quotes, no-shows and reviews. <a href="/playbook.html">Preview what is inside</a>.</div><h2>Keep reading</h2><ul>{related}</ul></article></main>"""
     open(f"{BASE}/articles/{a['slug']}.html","w").write(page(a["title"]+" | AI Workflow Lab",a["desc"],body,f"articles/{a['slug']}.html"))
 
 pages={
+"playbook.html":("The 5-Minute AI Follow-Up Playbook | AI Workflow Lab","Preview the upcoming AI Workflow Lab playbook: scripts, prompts and checklists for fast lead follow-up, quotes, no-shows and reviews.",
+"""<main class="wrap" id="main"><section class="ebook"><div class="book"><small>AI WORKFLOW LAB</small><strong>The 5-Minute AI Follow-Up Playbook</strong><span>Prompts · Scripts · Checklists</span></div><div><span class="eyebrow">📘 In production — no checkout yet</span><h1>Reply first. Follow up kindly. Book more jobs.</h1><p>A practical playbook for small businesses that lose work in the silence between a lead, a quote and a booking.</p><a class="btn" href="mailto:guatavosilva20276@gmail.com?subject=Playbook%20preview%20list">Join the preview list</a></div></section><article><h2>What is inside</h2><ul><li>First-reply scripts for text, WhatsApp, email and DMs</li><li>Quote follow-up on day 0, day 2, day 7 and a polite final note</li><li>Appointment reminders and no-show recovery</li><li>Review requests and replies that sound human</li><li>Old-lead reactivation campaign</li><li>Prompts by niche: barbers, cleaners, contractors, realtors and restaurants</li><li>Human-review checklist before anything reaches a customer</li><li>14-day implementation plan and editable trackers</li></ul><h2>Who it is for</h2><p>Owners and small teams who are busy doing the work and cannot sit beside the phone. It is not a get-rich-quick course and it does not promise sales. It gives you a faster, consistent system you still control.</p><h2>Help shape it</h2><p>Email your business type and the follow-up problem that costs you most. Early readers help us prioritize templates and catch unclear English before launch.</p><p><a class="btn" href="mailto:guatavosilva20276@gmail.com?subject=Playbook%20preview%20list">Email the Lab</a></p></article></main>"""),
 "about.html":("About AI Workflow Lab","Who we are and how we test AI workflows for small businesses.",
-"""<main class="wrap"><article><h1>About AI Workflow Lab</h1>
+"""<main class="wrap" id="main"><article><h1>About AI Workflow Lab</h1>
 <p>AI Workflow Lab publishes practical AI playbooks for small businesses and small teams: barbershops, realtors, cleaning companies, contractors, restaurants and local services.</p>
 <p>We are run by Gustavo Silva, founder of a small digital services studio in Goiânia, Brazil, where we build booking, automation and customer-acquisition systems for local businesses. The workflows on this site come from that real client work: the messages, prompts and sequences that actually get replies, bookings and reviews.</p>
 <h2>How we work</h2><p>Every guide starts from a real business problem, includes copy you can use today, and names the mistake to avoid. We use AI tools in our research and drafting, and a human reviews, fact-checks and edits every article before publication. We do not publish invented statistics, fake reviews or tool claims we have not reasoned through.</p>
 <h2>What we do not do</h2><p>No get-rich-quick promises, no mass-generated filler, no medical, legal or financial advice. If a workflow needs a human, we say so.</p>
 <p>Questions or a workflow you want tested? <a href="/contact.html">Contact us</a>.</p></article></main>"""),
 "contact.html":("Contact AI Workflow Lab","Contact AI Workflow Lab with questions, corrections or workflow requests.",
-"""<main class="wrap"><article><h1>Contact</h1>
+"""<main class="wrap" id="main"><article><h1>Contact</h1>
 <p>Questions, corrections, or a small-business workflow you want us to test and write up? We read everything.</p>
 <p><strong>Email:</strong> <a href="mailto:guatavosilva20276@gmail.com">guatavosilva20276@gmail.com</a></p>
 <p>Please include your business type and the problem you are trying to solve. We reply within a few business days. For corrections, link the article and tell us what is wrong — accuracy matters more than pride.</p>
 </article></main>"""),
 "privacy.html":("Privacy Policy | AI Workflow Lab","Privacy policy for AI Workflow Lab, including cookies and advertising disclosure.",
-"""<main class="wrap"><article><h1>Privacy Policy</h1><p class="meta">Last updated: December 27, 2026</p>
+"""<main class="wrap" id="main"><article><h1>Privacy Policy</h1><p class="meta">Last updated: December 27, 2026</p>
 <h2>What we collect</h2><p>AI Workflow Lab is a static content site. We do not require accounts. If you email us, we keep your message to reply. Our hosting provider may log standard technical data such as IP address, browser type and pages visited for security and analytics.</p>
 <h2>Cookies and advertising</h2><p>This site may display advertising served by Google AdSense or similar networks. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. You can also manage cookies in your browser settings.</p>
 <h2>Third-party links</h2><p>Articles may link to external tools and resources. We are not responsible for their privacy practices; review their policies before sharing personal data.</p>
 <h2>Children</h2><p>This site is intended for business owners and professionals and is not directed at children under 13.</p>
 <h2>Changes and contact</h2><p>We may update this policy; changes appear on this page with a new date. Questions: <a href="mailto:guatavosilva20276@gmail.com">guatavosilva20276@gmail.com</a>.</p></article></main>"""),
 "terms.html":("Terms | AI Workflow Lab","Terms of use for AI Workflow Lab content.",
-"""<main class="wrap"><article><h1>Terms of Use</h1><p class="meta">Last updated: December 27, 2026</p>
+"""<main class="wrap" id="main"><article><h1>Terms of Use</h1><p class="meta">Last updated: December 27, 2026</p>
 <p>Content on AI Workflow Lab is educational and provided as-is, without warranties. AI tools change quickly; verify pricing, features and policies with each vendor before buying. Nothing here is legal, medical, tax or financial advice.</p>
 <p>You may use the prompts and message templates in your own business. You may not republish articles wholesale without permission. We may update or remove content at any time.</p>
 <p>Questions: <a href="/contact.html">contact us</a>.</p></article></main>"""),
@@ -223,8 +252,10 @@ open(BASE+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<ur
  "\n".join(f"<url><loc>{u}</loc><lastmod>2026-12-27</lastmod></url>" for u in urls)+"\n</urlset>")
 open(BASE+"/ads.txt","w").write("google.com, pub-6745225826185156, DIRECT, f08c47fec0942fa0\n")
 open(BASE+"/robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(BASE+"/manifest.webmanifest","w").write('{"name":"AI Workflow Lab","short_name":"AI Lab","start_url":"/","display":"standalone","background_color":"#111827","theme_color":"#111827","icons":[]}')
+open(BASE+"/vercel.json","w").write('{"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},{"source":"/style.css","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]},{"source":"/og.jpg","headers":[{"key":"Cache-Control","value":"public, max-age=604800, immutable"}]}]}')
 open(BASE+"/404.html","w").write(page("Page not found | AI Workflow Lab","Page not found.",
-'<main class="wrap"><article><h1>Page not found</h1><p>That guide moved or never existed. <a href="/">Browse all guides</a>.</p></article></main>'))
+'<main class="wrap" id="main"><article><h1>Page not found</h1><p>That guide moved or never existed. <a href="/">Browse all guides</a>.</p></article></main>'))
 
 # OG image
 img=Image.new("RGB",(1200,630),(17,24,39)); dr=ImageDraw.Draw(img)
@@ -251,7 +282,7 @@ NEWS=[
  ("Meta's news licensing deals pass $100M a year","Court testimony cited in a publisher's copyright case puts Meta's news licensing deals above a $100 million annual run rate, with separate pricing for real-time AI use and archive training. Original, licensed content is getting more valuable — another reason this site writes its own guides instead of copying.","https://ai.info/daily/2026-12-27","AI.info Daily"),
 ]
 news_cards="".join(f'<div class="card"><span class="tag">🗞️ Daily AI News</span><h3>{t}</h3><p>{s}</p><p class="meta">Source: <a href="{u}" rel="noopener nofollow">{n}</a></p></div>' for t,s,u,n in NEWS)
-news_body=f"""<main class="wrap"><h1 style="font-size:clamp(30px,5vw,46px);letter-spacing:-1px">Daily AI News</h1>
+news_body=f"""<main class="wrap" id="main"><h1 style="font-size:clamp(30px,5vw,46px);letter-spacing:-1px">Daily AI News</h1>
 <p class="meta">{NEWS_DATE} · Updated daily · Original summaries, sources linked — we never copy articles.</p>
 {adslot('news-top')}<div class="grid">{news_cards}</div>{adslot('news-bottom')}
 <section class="card"><h2>How this page works</h2><p>Every day we scan the AI news, pick the stories that matter to small businesses and small teams, and rewrite them in our own words with a link to the source. No copied text, no invented numbers. Yesterday's brief is replaced by today's.</p></section></main>"""
