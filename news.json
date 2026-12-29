@@ -1,41 +1,41 @@
 {
- "date": "Monday, December 28, 2026",
+ "date": "Tuesday, December 29, 2026",
  "items": [
   {
-   "title": "Mistral confirms a security incident in its AI sandboxes",
-   "summary": "Mistral said on Sunday that a security incident affected a limited number of its sandbox environments, that stolen credentials were revoked, affected environments were shut down, and affected customers were notified directly. For any small team testing AI agents, the lesson is practical: never put live passwords, payment keys or customer data in a test environment, and rotate credentials the moment a vendor reports an incident.",
-   "source_url": "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/",
+   "title": "UK watchdog: do not share bank logins with AI agents",
+   "summary": "Britain's Financial Conduct Authority warned consumers on Tuesday against sharing banking passwords or login details with AI agents, Reuters reported. Its research found one in eight adults surveyed would let an AI agent invest \u00a3100 on their behalf without approving every trade, and the regulator urged people to check what an agent can access and set clear limits before letting it act. For a small business, the same rule applies to bookkeeping and payment tools: give AI the narrowest access that does the job, and never hand over a bank password.",
+   "source_url": "https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/",
    "source": "Reuters"
   },
   {
-   "title": "AI-assisted hacking pushes banks to raise security budgets",
-   "summary": "Reuters reports that major Chinese state banks plan to raise 2027 cybersecurity spending by about 10% to 15%, after hackers using AI tools breached settlement accounts linked to more than 50 Chinese payment firms, according to Caixin. Small businesses cannot outspend banks, but they can copy the cheap controls: multi-factor authentication, a callback rule for changed payment details, and one person who must approve unusual transfers.",
-   "source_url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
+   "title": "Anthropic removes a hidden device check from Claude Desktop",
+   "summary": "Anthropic has removed a hidden module from Claude Desktop after outside developers found it and users pushed back, Gizmodo reported. An Anthropic engineer said it was a test on some accounts to catch account farms and people reselling access, that it did not read chats, and that the test has been turned off; the module is gone from the version released on Monday. If your team uses desktop AI apps on work computers, keep them updated and read vendor explanations when something like this surfaces \u2014 trust is part of the tool.",
+   "source_url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
+   "source": "Gizmodo"
+  },
+  {
+   "title": "AWS previews managed OpenAI agents on Bedrock",
+   "summary": "Amazon Web Services introduced Amazon Bedrock Managed Agents for OpenAI in preview on Monday, PYMNTS reported, citing an AWS blog post. AWS says customers can build agents with OpenAI models while inference and session state stay on Bedrock and tool execution stays on compute the customer controls, with their existing identity and permissions applying. Most small businesses will never touch this directly, but it is the direction of travel: agents are becoming rented infrastructure, and the businesses that benefit will be the ones who know exactly what their agent is allowed to do.",
+   "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/",
+   "source": "PYMNTS"
+  },
+  {
+   "title": "Wyoming declares an emergency after AI-assisted cyberattacks",
+   "summary": "Wyoming Governor Mark Gordon declared a state of emergency on December 28 and deployed the National Guard after a series of cyberattacks on state servers that led to personal information being stolen, USA TODAY reported. State officials said they believe the attacks were carried out with the help of sophisticated AI tools, and that activity ran from about December 8 through Christmas Day. A small business cannot hire a National Guard, but it can do the basics this story argues for: updates turned on, multi-factor authentication everywhere, and backups that are actually tested.",
+   "source_url": "https://www.usatoday.com/story/news/nation/2026/12/28/wyoming-cyber-attacks-prompt-state-of-emergency-governor/93399524007/",
+   "source": "USA TODAY"
+  },
+  {
+   "title": "Seven researchers allege AI firms lowered safety standards",
+   "summary": "Sworn declarations from seven AI researchers, filed alongside a December lawsuit by four US states, allege that major AI companies waived safety reviews and quietly backtracked on commitments, Reuters reported. OpenAI and Anthropic broadly disputed that they rushed model releases despite safety concerns, Meta declined to comment, and Reuters said it could not independently verify the claims. Nothing here changes what a small business should do today, except this: keep a human approving anything an AI sends, charges or changes, because even the labs argue about how much oversight is enough.",
+   "source_url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
    "source": "Reuters"
   },
   {
-   "title": "Google adds guardrails so Gemini cannot help break encryption",
-   "summary": "Google says it is updating its latest Gemini models, starting with Carbon and Neon, and tightening its policy to block help with breaking widely used cryptographic schemes, while still allowing defensive work such as securing software. Google also acknowledged some unnecessary refusals may happen. If an AI tool suddenly refuses a legitimate security task, rephrase it as defense \u2014 or use a specialist tool \u2014 rather than assuming your account is broken.",
-   "source_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-   "source": "TechCrunch"
-  },
-  {
-   "title": "South Korea scrambles to fix errors in its public AI service",
-   "summary": "South Korea said volunteers are testing its homegrown 'AI for All' service after the model gave wrong answers to simple questions and tried to verify phone numbers before placing voice-command calls, Reuters reported. It is a useful reminder for any business putting AI in front of customers: test the boring questions first, and always verify a phone number or booking detail before the AI acts on it.",
-   "source_url": "https://www.reuters.com/business/media-telecom/south-korea-mounts-all-out-efforts-fix-errors-homegrown-ai-service-2026-12-28/",
+   "title": "Ant Group-founded RobbyAnt raises $840 million for AI robots",
+   "summary": "RobbyAnt, a Chinese AI company founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A round backed by more than 20 investors, Reuters reported. The company said the money will go toward its embodied foundation models and faster commercial deployment, and it did not disclose a valuation. Robots are not coming for the barbershop chair this year, but the size of the bet tells you where the industry thinks physical work is heading \u2014 worth watching, not worth panicking about.",
+   "source_url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
    "source": "Reuters"
-  },
-  {
-   "title": "SK hynix starts mass-producing next-generation AI memory",
-   "summary": "SK hynix said it has begun mass production of its eight-layer HBM4E memory chip, with 32 gigabytes of capacity and, the company says, 20% better energy efficiency than the previous generation; the first units are for customer qualification, not finished products. You will not buy this chip, but memory supply is one of the bottlenecks behind AI tool prices and capacity, so progress here matters to every subscription you rent.",
-   "source_url": "https://siliconangle.com/2026/12/27/sk-hynixs-next-gen-eight-layer-hbm4e-memory-chip-enters-mass-production/",
-   "source": "SiliconANGLE"
-  },
-  {
-   "title": "To-do app Things now lets ChatGPT and Claude manage tasks",
-   "summary": "Things, a popular to-do app, opened public-beta support for connecting AI assistants such as ChatGPT and Claude, TechCrunch reported. The design detail worth copying is the permission split: a local Mac connection can read your lists, while the cloud connection can only add and edit items and cannot read your existing data. When you connect AI to any business tool, ask that exact question first \u2014 what can it read, and what can it only write?",
-   "source_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-   "source": "TechCrunch"
   }
  ]
 }
