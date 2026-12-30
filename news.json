@@ -1,41 +1,41 @@
 {
- "date": "Tuesday, December 29, 2026",
+ "date": "Wednesday, December 30, 2026",
  "items": [
   {
-   "title": "UK watchdog: do not share bank logins with AI agents",
-   "summary": "Britain's Financial Conduct Authority warned consumers on Tuesday against sharing banking passwords or login details with AI agents, Reuters reported. Its research found one in eight adults surveyed would let an AI agent invest \u00a3100 on their behalf without approving every trade, and the regulator urged people to check what an agent can access and set clear limits before letting it act. For a small business, the same rule applies to bookkeeping and payment tools: give AI the narrowest access that does the job, and never hand over a bank password.",
-   "source_url": "https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/",
+   "title": "Google says attacker copied Gemini model code over Christmas",
+   "summary": "Google said on Tuesday that an intruder broke into a standalone cloud testing environment on December 24 and 25 and obtained copies of code from versions of two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting a vulnerability involving an employee credential. Google said there are no signs of model tampering or unauthorized access to customer, user or training data, and that it is working with law enforcement. For a small business the lesson is plain: one employee credential was the door, so multi-factor authentication and least-privilege access are not enterprise luxuries.",
+   "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "source": "Google"
+  },
+  {
+   "title": "France warns of AI-fueled cyberattacks of 'unprecedented' intensity",
+   "summary": "France is facing a wave of cyberattacks of unprecedented scope and intensity, fueled by the growing capabilities of artificial intelligence, Prime Minister Sebastien Lecornu said on Wednesday, Reuters reported. He said France is working with European AI leaders, including French startup Mistral, on cyberdefense tools, after attacks this week hit the lower house of parliament's website and a tax authority service. Your business is not a parliament, but the same cheap, automated attacks scan small websites too \u2014 keep software updated and backups tested.",
+   "source_url": "https://www.reuters.com/legal/litigation/france-facing-wave-cyberattacks-unprecedented-intensity-pm-lecornu-says-2026-12-30/",
    "source": "Reuters"
   },
   {
-   "title": "Anthropic removes a hidden device check from Claude Desktop",
-   "summary": "Anthropic has removed a hidden module from Claude Desktop after outside developers found it and users pushed back, Gizmodo reported. An Anthropic engineer said it was a test on some accounts to catch account farms and people reselling access, that it did not read chats, and that the test has been turned off; the module is gone from the version released on Monday. If your team uses desktop AI apps on work computers, keep them updated and read vendor explanations when something like this surfaces \u2014 trust is part of the tool.",
-   "source_url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
-   "source": "Gizmodo"
-  },
-  {
-   "title": "AWS previews managed OpenAI agents on Bedrock",
-   "summary": "Amazon Web Services introduced Amazon Bedrock Managed Agents for OpenAI in preview on Monday, PYMNTS reported, citing an AWS blog post. AWS says customers can build agents with OpenAI models while inference and session state stay on Bedrock and tool execution stays on compute the customer controls, with their existing identity and permissions applying. Most small businesses will never touch this directly, but it is the direction of travel: agents are becoming rented infrastructure, and the businesses that benefit will be the ones who know exactly what their agent is allowed to do.",
-   "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/",
-   "source": "PYMNTS"
-  },
-  {
-   "title": "Wyoming declares an emergency after AI-assisted cyberattacks",
-   "summary": "Wyoming Governor Mark Gordon declared a state of emergency on December 28 and deployed the National Guard after a series of cyberattacks on state servers that led to personal information being stolen, USA TODAY reported. State officials said they believe the attacks were carried out with the help of sophisticated AI tools, and that activity ran from about December 8 through Christmas Day. A small business cannot hire a National Guard, but it can do the basics this story argues for: updates turned on, multi-factor authentication everywhere, and backups that are actually tested.",
-   "source_url": "https://www.usatoday.com/story/news/nation/2026/12/28/wyoming-cyber-attacks-prompt-state-of-emergency-governor/93399524007/",
-   "source": "USA TODAY"
-  },
-  {
-   "title": "Seven researchers allege AI firms lowered safety standards",
-   "summary": "Sworn declarations from seven AI researchers, filed alongside a December lawsuit by four US states, allege that major AI companies waived safety reviews and quietly backtracked on commitments, Reuters reported. OpenAI and Anthropic broadly disputed that they rushed model releases despite safety concerns, Meta declined to comment, and Reuters said it could not independently verify the claims. Nothing here changes what a small business should do today, except this: keep a human approving anything an AI sends, charges or changes, because even the labs argue about how much oversight is enough.",
-   "source_url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+   "title": "Five AI CEOs called to testify before Congress on February 9",
+   "summary": "The US House Energy and Commerce Committee will hold a hearing with the CEOs of leading AI companies on February 9, incoming chairman Frank Pallone Jr. said on Tuesday, Reuters reported. The witness list names Anthropic's Dario Amodei, Alphabet's Sundar Pichai, Meta's Mark Zuckerberg, OpenAI's Sam Altman and SpaceX's Elon Musk. Nothing changes for your business today, but rules discussed there can later shape pricing, disclosure and what AI tools are allowed to do \u2014 worth one headline check in February.",
+   "source_url": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/",
    "source": "Reuters"
   },
   {
-   "title": "Ant Group-founded RobbyAnt raises $840 million for AI robots",
-   "summary": "RobbyAnt, a Chinese AI company founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A round backed by more than 20 investors, Reuters reported. The company said the money will go toward its embodied foundation models and faster commercial deployment, and it did not disclose a valuation. Robots are not coming for the barbershop chair this year, but the size of the bet tells you where the industry thinks physical work is heading \u2014 worth watching, not worth panicking about.",
-   "source_url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
-   "source": "Reuters"
+   "title": "Meta AI chief apologizes for remarks about humans in leaked audio",
+   "summary": "Meta's chief AI officer Alexandr Wang apologized on Tuesday for language he used at a private event last summer, after The New York Times reported it had obtained audio of him disparaging human intelligence compared with AI and predicting AI would be better at building businesses, CNN reported. Wang said his language was 'totally dumb and wrong', that he had been asked to explore provocative scenarios, and that excerpts were taken out of context. For owners, the useful part is the forecast debate itself: even inside the labs, how fast AI replaces work is argued, not settled.",
+   "source_url": "https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk?cid=external-feeds_iluminar_meta",
+   "source": "CNN"
+  },
+  {
+   "title": "Codex Cloud now previews iPhone apps without a Mac",
+   "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud, 9to5Mac reported: you describe an app in ChatGPT, try it beside the chat, and ask for changes without touching a Mac. The preview runs in a browser and supports only part of Apple's SwiftUI toolkit, opening the link does not install anything, and building and shipping the real app still needs a Mac with Xcode; previews are available to ChatGPT Plus, Pro and Business users with Codex Cloud access. For a small business with an app idea, that is a cheap way to test the concept before paying anyone to build it.",
+   "source_url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+   "source": "9to5Mac"
+  },
+  {
+   "title": "Anthropic warns some Claude cloud-session files may be missing",
+   "summary": "Anthropic told users of Claude Code on the web and Claude Cowork to check files from cloud sessions used between 5:40 and 6:30 a.m. ET on Sunday, December 27, because an upstream cloud provider problem may have left some files missing or damaged, Tech Times reported. Anthropic marked the incident resolved the same morning and advised anyone who finds a problem to continue in a new session without deleting the old one. If your team lets AI agents produce documents in the cloud, download the finished files \u2014 a resolved status page does not restore your copy.",
+   "source_url": "https://www.techtimes.com/articles/333054/20261228/claude-code-claude-cowork-files-may-missing-anthropic-widens-warning-window-50-minutes.htm",
+   "source": "Tech Times"
   }
  ]
 }
