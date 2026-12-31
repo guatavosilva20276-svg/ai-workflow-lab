@@ -1,41 +1,41 @@
 {
- "date": "Wednesday, December 30, 2026",
+ "date": "Thursday, December 31, 2026",
  "items": [
   {
-   "title": "Google says attacker copied Gemini model code over Christmas",
-   "summary": "Google said on Tuesday that an intruder broke into a standalone cloud testing environment on December 24 and 25 and obtained copies of code from versions of two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, by exploiting a vulnerability involving an employee credential. Google said there are no signs of model tampering or unauthorized access to customer, user or training data, and that it is working with law enforcement. For a small business the lesson is plain: one employee credential was the door, so multi-factor authentication and least-privilege access are not enterprise luxuries.",
-   "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "source": "Google"
+   "title": "Musk says SpaceX-Anthropic dispute is resolved after Grok training report",
+   "summary": "Elon Musk said on Wednesday that a dispute with Anthropic over access to its AI models at SpaceX and Tesla was resolved rapidly and that he restored access within a few days, Reuters reported. The New York Times had reported that SpaceX engineers used Anthropic's models to help train the competing Grok system for more than a year, prompting complaints from Anthropic; Musk said the dispute centered on what he called 'tainted data' and that Tesla signed a long-term Anthropic agreement last week. For a small business the lesson is about terms, not drama: read what your AI tool allows you to do with its outputs before you build a product or a client deliverable on top of them.",
+   "source_url": "https://wtbx.com/2026/12/30/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports/",
+   "source": "Reuters via WTBX"
   },
   {
-   "title": "France warns of AI-fueled cyberattacks of 'unprecedented' intensity",
-   "summary": "France is facing a wave of cyberattacks of unprecedented scope and intensity, fueled by the growing capabilities of artificial intelligence, Prime Minister Sebastien Lecornu said on Wednesday, Reuters reported. He said France is working with European AI leaders, including French startup Mistral, on cyberdefense tools, after attacks this week hit the lower house of parliament's website and a tax authority service. Your business is not a parliament, but the same cheap, automated attacks scan small websites too \u2014 keep software updated and backups tested.",
-   "source_url": "https://www.reuters.com/legal/litigation/france-facing-wave-cyberattacks-unprecedented-intensity-pm-lecornu-says-2026-12-30/",
-   "source": "Reuters"
+   "title": "Zoho says two employee accounts were used to copy customer records",
+   "summary": "Zoho said in a security notice on December 30 that two US employees in customer-facing roles were tricked by social engineering into giving up their login credentials, and that the attacker used that access to copy Zoho's own records of customer interactions. The copied information may include names, email addresses, phone numbers, company details and subscription, invoice and payment records, Zoho said; data stored inside customer applications, card and bank numbers, and customer passwords were not exposed. If you use Zoho, expect more convincing fake invoices and renewal messages in the coming weeks \u2014 verify any payment request through a channel you already trust before paying.",
+   "source_url": "https://www.zoho.com/blog/general/security-notice.html",
+   "source": "Zoho"
   },
   {
-   "title": "Five AI CEOs called to testify before Congress on February 9",
-   "summary": "The US House Energy and Commerce Committee will hold a hearing with the CEOs of leading AI companies on February 9, incoming chairman Frank Pallone Jr. said on Tuesday, Reuters reported. The witness list names Anthropic's Dario Amodei, Alphabet's Sundar Pichai, Meta's Mark Zuckerberg, OpenAI's Sam Altman and SpaceX's Elon Musk. Nothing changes for your business today, but rules discussed there can later shape pricing, disclosure and what AI tools are allowed to do \u2014 worth one headline check in February.",
-   "source_url": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/",
-   "source": "Reuters"
+   "title": "Oracle reportedly lines up to $15.7 billion from Broadcom for OpenAI chips",
+   "summary": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalape\u00f1o chips and could lease them back to OpenAI, The Information reported on Tuesday, according to Reuters and CNBC. Oracle and Broadcom each disclosed matching loan terms in separate regulatory filings without naming each other: funds can be drawn through March 29, 2029 at a fixed 5.5% annual rate, and Oracle reported no outstanding borrowings under the agreement as of November 30. Nothing changes for your AI subscription today, but financing on this scale is why capacity, pricing and model availability keep shifting \u2014 avoid building your whole workflow on one vendor's current price.",
+   "source_url": "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece",
+   "source": "Reuters via Hindu BusinessLine"
   },
   {
-   "title": "Meta AI chief apologizes for remarks about humans in leaked audio",
-   "summary": "Meta's chief AI officer Alexandr Wang apologized on Tuesday for language he used at a private event last summer, after The New York Times reported it had obtained audio of him disparaging human intelligence compared with AI and predicting AI would be better at building businesses, CNN reported. Wang said his language was 'totally dumb and wrong', that he had been asked to explore provocative scenarios, and that excerpts were taken out of context. For owners, the useful part is the forecast debate itself: even inside the labs, how fast AI replaces work is argued, not settled.",
-   "source_url": "https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk?cid=external-feeds_iluminar_meta",
-   "source": "CNN"
+   "title": "74% of US small businesses now use AI, Chamber index finds",
+   "summary": "Nearly three in four small businesses (74%) report currently using AI somewhere in the business, according to the Q4 2026 Small Business Index from the US Chamber of Commerce and Justworks, based on an Ipsos survey of 751 owners and operators conducted October 12-26. The most common uses are social media and marketing content (34%), research and innovation (29%), data analysis and reporting (25%) and administrative tasks (24%), and another 13% say they plan to start. Heading into 2027, the question for most owners is no longer whether to try AI \u2014 it is which one workflow to make pay first.",
+   "source_url": "https://www.uschamber.com/small-business/ai-helps-fuel-small-business-optimism-heading-into-2027",
+   "source": "US Chamber of Commerce"
   },
   {
-   "title": "Codex Cloud now previews iPhone apps without a Mac",
-   "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud, 9to5Mac reported: you describe an app in ChatGPT, try it beside the chat, and ask for changes without touching a Mac. The preview runs in a browser and supports only part of Apple's SwiftUI toolkit, opening the link does not install anything, and building and shipping the real app still needs a Mac with Xcode; previews are available to ChatGPT Plus, Pro and Business users with Codex Cloud access. For a small business with an app idea, that is a cheap way to test the concept before paying anyone to build it.",
-   "source_url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
-   "source": "9to5Mac"
+   "title": "Claude Opus 5.6 keeps prompts for 30 days by default, even on zero-retention plans",
+   "summary": "Anthropic has classified Claude Opus 5.6 as a Covered Model, requiring prompts and responses to be stored for 30 days by default for automated safety monitoring and removing automatic zero data retention coverage, Notebookcheck reported, citing Anthropic's December 21 changelog and customer notice. Anthropic said earlier models such as Opus 5.5 keep their zero-retention protections, consumer plans are unaffected, and eligible enterprise customers can request an exemption. If your team pastes customer details into AI tools, this is your reminder to check each tool's retention setting and keep sensitive data out of prompts by default.",
+   "source_url": "https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1486906.0.html",
+   "source": "Notebookcheck"
   },
   {
-   "title": "Anthropic warns some Claude cloud-session files may be missing",
-   "summary": "Anthropic told users of Claude Code on the web and Claude Cowork to check files from cloud sessions used between 5:40 and 6:30 a.m. ET on Sunday, December 27, because an upstream cloud provider problem may have left some files missing or damaged, Tech Times reported. Anthropic marked the incident resolved the same morning and advised anyone who finds a problem to continue in a new session without deleting the old one. If your team lets AI agents produce documents in the cloud, download the finished files \u2014 a resolved status page does not restore your copy.",
-   "source_url": "https://www.techtimes.com/articles/333054/20261228/claude-code-claude-cowork-files-may-missing-anthropic-widens-warning-window-50-minutes.htm",
-   "source": "Tech Times"
+   "title": "ChatGPT and Codex can now generate sound from a text prompt",
+   "summary": "OpenAI has added a dedicated sound generation model to ChatGPT and Codex, rolling out to paid subscribers on web and desktop from around December 23, DareDive News reported on Wednesday, citing OpenAI's help-center documentation. The feature generates and layers stereo audio from a text description \u2014 sound effects, ambience, instrumental music beds and spoken dialogue \u2014 for use in videos and creative projects, with music limited to instrumental tracks. For a small business making short videos, that is a cheap way to get a background bed or an intro sound without hunting through stock libraries \u2014 check the usage terms before using generated audio in ads.",
+   "source_url": "https://www.daredive.com/news/openai-sound-generation",
+   "source": "DareDive News"
   }
  ]
 }
