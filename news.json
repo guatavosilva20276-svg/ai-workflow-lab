@@ -1,41 +1,41 @@
 {
- "date": "Thursday, December 31, 2026",
+ "date": "Friday, January 1, 2027",
  "items": [
   {
-   "title": "Musk says SpaceX-Anthropic dispute is resolved after Grok training report",
-   "summary": "Elon Musk said on Wednesday that a dispute with Anthropic over access to its AI models at SpaceX and Tesla was resolved rapidly and that he restored access within a few days, Reuters reported. The New York Times had reported that SpaceX engineers used Anthropic's models to help train the competing Grok system for more than a year, prompting complaints from Anthropic; Musk said the dispute centered on what he called 'tainted data' and that Tesla signed a long-term Anthropic agreement last week. For a small business the lesson is about terms, not drama: read what your AI tool allows you to do with its outputs before you build a product or a client deliverable on top of them.",
-   "source_url": "https://wtbx.com/2026/12/30/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports/",
-   "source": "Reuters via WTBX"
+   "title": "New York's AI safety law takes effect, with 72-hour incident reporting",
+   "summary": "Frontier AI developers operating in New York must now report critical safety incidents to a state agency within 72 hours and publish transparency reports when they release new or substantially different models, Governor Kathy Hochul said on Friday as the Responsible AI Safety and Education (RAISE) Act went into force, Reuters reported. Larger developers \u2014 those with more than $500 million in annual gross revenue including affiliates \u2014 must also publish safety frameworks, file quarterly catastrophic-risk assessments and register with the state's DIGIT office; Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX have already registered, according to the governor's office. Penalties run up to $1 million for a first violation and $3 million for later ones. Small businesses are not the target here, but expect your AI vendors to talk more about safety reports and incident notices in 2027 \u2014 that paperwork is part of why enterprise AI contracts keep getting longer.",
+   "source_url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
+   "source": "Reuters"
   },
   {
-   "title": "Zoho says two employee accounts were used to copy customer records",
-   "summary": "Zoho said in a security notice on December 30 that two US employees in customer-facing roles were tricked by social engineering into giving up their login credentials, and that the attacker used that access to copy Zoho's own records of customer interactions. The copied information may include names, email addresses, phone numbers, company details and subscription, invoice and payment records, Zoho said; data stored inside customer applications, card and bank numbers, and customer passwords were not exposed. If you use Zoho, expect more convincing fake invoices and renewal messages in the coming weeks \u2014 verify any payment request through a channel you already trust before paying.",
-   "source_url": "https://www.zoho.com/blog/general/security-notice.html",
-   "source": "Zoho"
+   "title": "Colorado's automated-decision law starts today, enforcement paused",
+   "summary": "Colorado's SB 26-189, covering software that materially influences consequential decisions such as jobs, housing, loans, insurance, education and health care, took effect on January 1, 2027, DartSol's small-business tracker reports, citing the Colorado General Assembly. Businesses covered by it must post a notice before using such software, explain the software's part within 30 days if someone is turned down, offer a correction or human review, and keep records for three years. The attorney general's detailed rules start January 14 and the office has said it will not enforce the law for the first three months after that, and until 2030 it generally must give a business 60 days to fix a problem before acting. If you use AI screening for hiring or tenants in Colorado, this is your window to get notices and a human-review path in place \u2014 and get proper legal advice for your situation.",
+   "source_url": "https://www.dartsol.com/blog/ai-laws-for-small-business",
+   "source": "DartSol"
   },
   {
-   "title": "Oracle reportedly lines up to $15.7 billion from Broadcom for OpenAI chips",
-   "summary": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalape\u00f1o chips and could lease them back to OpenAI, The Information reported on Tuesday, according to Reuters and CNBC. Oracle and Broadcom each disclosed matching loan terms in separate regulatory filings without naming each other: funds can be drawn through March 29, 2029 at a fixed 5.5% annual rate, and Oracle reported no outstanding borrowings under the agreement as of November 30. Nothing changes for your AI subscription today, but financing on this scale is why capacity, pricing and model availability keep shifting \u2014 avoid building your whole workflow on one vendor's current price.",
-   "source_url": "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece",
-   "source": "Reuters via Hindu BusinessLine"
+   "title": "Google Gemini Flash paid prices double from today",
+   "summary": "Google's introductory pricing for its Gemini Flash models ended on December 31, and paid token rates doubled from January 1, 2027, NewsWillow reported from Google's developer pricing page. Standard input for Gemini 3.8 Flash and 3.6 Flash is now $1.50 per million tokens (was $0.75) and standard output is $7.50 per million (was $3.75), with batch, flex, priority and caching rates doubling as well; the free tier stays free. Work that can wait can use batch or flex tiers, which now cost what standard cost in 2026. If a tool or automation you pay for runs on Gemini Flash behind the scenes, check your January bill and any usage-based pricing you pass to customers \u2014 a doubled token rate quietly eats margin.",
+   "source_url": "https://newswillow.com/tech-ai/google-gemini-flash-price-doubles-january-1-2027-token-cost-explained",
+   "source": "NewsWillow"
   },
   {
-   "title": "74% of US small businesses now use AI, Chamber index finds",
-   "summary": "Nearly three in four small businesses (74%) report currently using AI somewhere in the business, according to the Q4 2026 Small Business Index from the US Chamber of Commerce and Justworks, based on an Ipsos survey of 751 owners and operators conducted October 12-26. The most common uses are social media and marketing content (34%), research and innovation (29%), data analysis and reporting (25%) and administrative tasks (24%), and another 13% say they plan to start. Heading into 2027, the question for most owners is no longer whether to try AI \u2014 it is which one workflow to make pay first.",
-   "source_url": "https://www.uschamber.com/small-business/ai-helps-fuel-small-business-optimism-heading-into-2027",
-   "source": "US Chamber of Commerce"
+   "title": "OpenAI shuts down GPT-4o and GPT-4.1 in its API on January 14",
+   "summary": "Four older OpenAI base models \u2014 GPT-4o, GPT-4o-mini, GPT-4.1 and GPT-4.1-mini, including their dated snapshots \u2014 will stop responding through OpenAI's API on January 14, 2027, Interface Wire reported, citing OpenAI's deprecation notice posted October 14, 2026. The ChatGPT app keeps running them; only the programmatic interface goes dark, and OpenAI names gpt-6-luna as the replacement. If a booking bot, website chat or automation someone built for you calls the OpenAI API, ask whoever maintains it which model it uses this week, not after it breaks \u2014 a model name hardcoded in 2025 can turn into a silent failure in mid-January.",
+   "source_url": "https://interfacewire.com/articles/14-openai-pulls-four-gpt-base-models-from-its-api",
+   "source": "Interface Wire"
   },
   {
-   "title": "Claude Opus 5.6 keeps prompts for 30 days by default, even on zero-retention plans",
-   "summary": "Anthropic has classified Claude Opus 5.6 as a Covered Model, requiring prompts and responses to be stored for 30 days by default for automated safety monitoring and removing automatic zero data retention coverage, Notebookcheck reported, citing Anthropic's December 21 changelog and customer notice. Anthropic said earlier models such as Opus 5.5 keep their zero-retention protections, consumer plans are unaffected, and eligible enterprise customers can request an exemption. If your team pastes customer details into AI tools, this is your reminder to check each tool's retention setting and keep sensitive data out of prompts by default.",
-   "source_url": "https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1486906.0.html",
-   "source": "Notebookcheck"
+   "title": "Virginia declares emergency over AI-assisted cyberattacks",
+   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and attacks affecting state agencies, Reuters reported, making Virginia the fifth state to take such action this month after Maryland, Missouri, Kansas and Wyoming. Multiple Virginia systems were targeted in recent weeks, including eight systems across four agencies and an external vendor, and the governor's executive order said the development of artificial intelligence is materially increasing the speed, scale and optimization of attacks. The small-business version of this story is unglamorous and cheap: turn on two-step sign-in for email and banking, keep software updated, and treat any urgent payment-change message as a phone call to a number you already trust.",
+   "source_url": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/",
+   "source": "Reuters"
   },
   {
-   "title": "ChatGPT and Codex can now generate sound from a text prompt",
-   "summary": "OpenAI has added a dedicated sound generation model to ChatGPT and Codex, rolling out to paid subscribers on web and desktop from around December 23, DareDive News reported on Wednesday, citing OpenAI's help-center documentation. The feature generates and layers stereo audio from a text description \u2014 sound effects, ambience, instrumental music beds and spoken dialogue \u2014 for use in videos and creative projects, with music limited to instrumental tracks. For a small business making short videos, that is a cheap way to get a background bed or an intro sound without hunting through stock libraries \u2014 check the usage terms before using generated audio in ads.",
-   "source_url": "https://www.daredive.com/news/openai-sound-generation",
-   "source": "DareDive News"
+   "title": "Google's December Gemini update adds an agent and object-level image editing",
+   "summary": "Google released the December 2026 edition of its Gemini Drops on December 30 with 12 additions, Jetstream reported, including a Gemini agent that handles tasks and schedule management in one continuous conversation, an agent upgrade to Gemini Live voice conversations, Nano Banana 3 for editing individual objects inside an image rather than regenerating the whole picture, and Gemini Helium. The agent features began rolling out free in the US, Canada, Australia and South Korea from December 14, with wider availability expected in early 2027, according to the report. For a small business, the practical test is narrow: try the image editor on one real product photo and the agent on one real scheduling task, and keep whatever survives contact with your actual work.",
+   "source_url": "https://jetstream.blog/en/gemini-drops-december-2026/",
+   "source": "Jetstream"
   }
  ]
 }
