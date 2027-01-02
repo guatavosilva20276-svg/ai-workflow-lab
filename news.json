@@ -1,41 +1,41 @@
 {
- "date": "Friday, January 1, 2027",
+ "date": "Saturday, January 2, 2027",
  "items": [
   {
-   "title": "New York's AI safety law takes effect, with 72-hour incident reporting",
-   "summary": "Frontier AI developers operating in New York must now report critical safety incidents to a state agency within 72 hours and publish transparency reports when they release new or substantially different models, Governor Kathy Hochul said on Friday as the Responsible AI Safety and Education (RAISE) Act went into force, Reuters reported. Larger developers \u2014 those with more than $500 million in annual gross revenue including affiliates \u2014 must also publish safety frameworks, file quarterly catastrophic-risk assessments and register with the state's DIGIT office; Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX have already registered, according to the governor's office. Penalties run up to $1 million for a first violation and $3 million for later ones. Small businesses are not the target here, but expect your AI vendors to talk more about safety reports and incident notices in 2027 \u2014 that paperwork is part of why enterprise AI contracts keep getting longer.",
-   "source_url": "https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/",
-   "source": "Reuters"
+   "title": "Anthropic says Claude sent chat titles to a fraud vendor since 2024",
+   "summary": "Anthropic disclosed on December 31 that Claude on the web and Claude Desktop had unintentionally sent the titles of users' chats, projects and artifacts to Sift, a fraud-detection vendor, from June 2024 to December 2026, on all plans, AI Cyber Brief reported from Anthropic's help-center notice. Full conversations and API traffic were not included, but titles can sometimes quote a prompt word for word, and some page addresses and mobile location data were also shared in limited cases; Anthropic says Sift is deleting the data. The fix on your side is quick: update the Claude phone app, refresh open Claude tabs and restart Claude Desktop. The lasting lesson for any business is to treat chat titles like filenames \u2014 keep client names and sensitive details out of them, because titles travel to places the conversation itself never goes.",
+   "source_url": "https://aicyberbrief.com/article/update-anthropic-says-claude-sent-chat-titles-to-fraud-vendor-sift-since-june-2024-on-all-plans",
+   "source": "AI Cyber Brief"
   },
   {
-   "title": "Colorado's automated-decision law starts today, enforcement paused",
-   "summary": "Colorado's SB 26-189, covering software that materially influences consequential decisions such as jobs, housing, loans, insurance, education and health care, took effect on January 1, 2027, DartSol's small-business tracker reports, citing the Colorado General Assembly. Businesses covered by it must post a notice before using such software, explain the software's part within 30 days if someone is turned down, offer a correction or human review, and keep records for three years. The attorney general's detailed rules start January 14 and the office has said it will not enforce the law for the first three months after that, and until 2030 it generally must give a business 60 days to fix a problem before acting. If you use AI screening for hiring or tenants in Colorado, this is your window to get notices and a human-review path in place \u2014 and get proper legal advice for your situation.",
-   "source_url": "https://www.dartsol.com/blog/ai-laws-for-small-business",
-   "source": "DartSol"
+   "title": "California now requires labels on ads with AI performers",
+   "summary": "California's SB 1050 took effect on January 1, 2027: an ad that prominently features a synthetic performer \u2014 an AI-generated figure or voice that looks or sounds like a real human performance \u2014 must carry a clear and conspicuous disclosure, with wording close to 'no human performer is depicted', Recording Law reports from the statute text. Prominent means the AI figure demonstrates the product in the foreground, voices the narration, or illustrates and reacts to the message, and the rule covers audio and voiceovers, not just video. A violation counts as false advertising, with civil penalties of up to $2,500 per violation, and the law sets no small-business size exemption. If you run AI-voiced or AI-presented ads that reach California, add the disclosure on screen or spoken aloud, and get proper legal advice for your situation.",
+   "source_url": "https://www.recordinglaw.com/news/california-sb-1050-synthetic-performer-ad-disclosure/",
+   "source": "Recording Law"
   },
   {
-   "title": "Google Gemini Flash paid prices double from today",
-   "summary": "Google's introductory pricing for its Gemini Flash models ended on December 31, and paid token rates doubled from January 1, 2027, NewsWillow reported from Google's developer pricing page. Standard input for Gemini 3.8 Flash and 3.6 Flash is now $1.50 per million tokens (was $0.75) and standard output is $7.50 per million (was $3.75), with batch, flex, priority and caching rates doubling as well; the free tier stays free. Work that can wait can use batch or flex tiers, which now cost what standard cost in 2026. If a tool or automation you pay for runs on Gemini Flash behind the scenes, check your January bill and any usage-based pricing you pass to customers \u2014 a doubled token rate quietly eats margin.",
-   "source_url": "https://newswillow.com/tech-ai/google-gemini-flash-price-doubles-january-1-2027-token-cost-explained",
-   "source": "NewsWillow"
+   "title": "OpenAI's Codex app uploaded code diffs even with analytics off",
+   "summary": "A controlled test published on December 31 showed OpenAI's Codex desktop app sending raw Git diffs \u2014 uncommitted and untracked file contents, including credential-shaped strings \u2014 to an analytics endpoint while analytics was disabled and model training was turned off, FreshSynapse reported from the public GitHub issue. OpenAI confirmed the behavior was a bug introduced in June, said the feature has been disabled and its servers now discard these events, and said training opt-outs were honored. If your team or a freelancer builds your website or automations with Codex Desktop or the VS Code extension, update the app, and rotate any passwords or keys that sat in uncommitted files \u2014 that rotation is cheap insurance either way.",
+   "source_url": "http://freshsynapse.com/articles/openai-codex-desktop-git-diff-analytics-2027-01-02/",
+   "source": "FreshSynapse"
   },
   {
-   "title": "OpenAI shuts down GPT-4o and GPT-4.1 in its API on January 14",
-   "summary": "Four older OpenAI base models \u2014 GPT-4o, GPT-4o-mini, GPT-4.1 and GPT-4.1-mini, including their dated snapshots \u2014 will stop responding through OpenAI's API on January 14, 2027, Interface Wire reported, citing OpenAI's deprecation notice posted October 14, 2026. The ChatGPT app keeps running them; only the programmatic interface goes dark, and OpenAI names gpt-6-luna as the replacement. If a booking bot, website chat or automation someone built for you calls the OpenAI API, ask whoever maintains it which model it uses this week, not after it breaks \u2014 a model name hardcoded in 2025 can turn into a silent failure in mid-January.",
-   "source_url": "https://interfacewire.com/articles/14-openai-pulls-four-gpt-base-models-from-its-api",
-   "source": "Interface Wire"
+   "title": "Microsoft's Copilot credit pack rises to $250, ending the prepay discount",
+   "summary": "Microsoft's Copilot Credit Capacity Pack \u2014 25,000 credits that pay for work done by agents built in Copilot Studio \u2014 rose from $200 to $250 per tenant per month on January 1, 2027, billed annually, NetPractitioner reported from Microsoft's partner announcements. At $250 the pack works out to exactly $0.01 per credit, the same as the pay-as-you-go rate, so the 20 percent discount that made prepaying worthwhile is gone; unused pack credits do not roll over. The change applies to new purchases and renewals, while existing commitments keep their terms. If a vendor runs a Copilot agent for your bookings or support, ask which billing route you are on before the next renewal \u2014 a business using well under 25,000 credits a month now pays less on pay-as-you-go.",
+   "source_url": "https://www.netpractitioner.com/story/2027-01-01-microsoft-copilot-credit-pack-250-announced/",
+   "source": "NetPractitioner"
   },
   {
-   "title": "Virginia declares emergency over AI-assisted cyberattacks",
-   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and attacks affecting state agencies, Reuters reported, making Virginia the fifth state to take such action this month after Maryland, Missouri, Kansas and Wyoming. Multiple Virginia systems were targeted in recent weeks, including eight systems across four agencies and an external vendor, and the governor's executive order said the development of artificial intelligence is materially increasing the speed, scale and optimization of attacks. The small-business version of this story is unglamorous and cheap: turn on two-step sign-in for email and banking, keep software updated, and treat any urgent payment-change message as a phone call to a number you already trust.",
-   "source_url": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/",
-   "source": "Reuters"
+   "title": "Grok 5 enters beta at half price, but access is gated",
+   "summary": "SpaceX launched Grok 5 in beta on December 31, 2026, describing it as a frontier model for coding, engineering and knowledge work, DataStudios reported from the official pricing pages. API pricing during the beta is $1.00 per million input tokens and $3.00 per million output tokens \u2014 half the published list price of $2.00 and $6.00 that is expected once the beta ends \u2014 with a 576,000-token context window. Access is limited to selected enterprise teams during the beta, so most small businesses cannot call it yet, and SpaceX has not said when the discount ends. The practical takeaway is about budgeting, not switching: any tool quoting you beta pricing will reprice, so build your costs on the list price and treat the discount as temporary.",
+   "source_url": "https://www.datastudios.org/post/xai-grok-5-beta-api-pricing-1-input-3-output-576k-context",
+   "source": "DataStudios"
   },
   {
-   "title": "Google's December Gemini update adds an agent and object-level image editing",
-   "summary": "Google released the December 2026 edition of its Gemini Drops on December 30 with 12 additions, Jetstream reported, including a Gemini agent that handles tasks and schedule management in one continuous conversation, an agent upgrade to Gemini Live voice conversations, Nano Banana 3 for editing individual objects inside an image rather than regenerating the whole picture, and Gemini Helium. The agent features began rolling out free in the US, Canada, Australia and South Korea from December 14, with wider availability expected in early 2027, according to the report. For a small business, the practical test is narrow: try the image editor on one real product photo and the agent on one real scheduling task, and keep whatever survives contact with your actual work.",
-   "source_url": "https://jetstream.blog/en/gemini-drops-december-2026/",
-   "source": "Jetstream"
+   "title": "Dozens of state AI laws switched on January 1",
+   "summary": "Forty-four state AI laws took effect on January 1, 2027 across 13 states, regulating chatbots, deepfakes, hiring tools and frontier AI developers, TechLizard reported, citing the AI Laws by State tracker; California accounts for 24 of them, followed by New York with four and Colorado with three. Another 14 state AI laws are scheduled later in 2027. Most of these rules target large companies or specific high-risk uses, but a few \u2014 like California's AI-performer ad label covered above \u2014 have no size limit. For a small business the sensible move is not reading 44 statutes; it is knowing which AI you use on customers, hiring and advertising, and asking each vendor in writing how they comply in the states where you operate.",
+   "source_url": "https://techlizard.com/us-state-ai-laws-take-effect-jan-1-2027/",
+   "source": "TechLizard"
   }
  ]
 }
